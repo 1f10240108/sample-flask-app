@@ -17,6 +17,10 @@ python3 -m venv .venv
 仮想環境起動
 source .venv/bin/activate
 
+Flask, jinja2 インストール
+pip install flask
+pip install jinja2
+
 VScodeを開く
 code .
 
