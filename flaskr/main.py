@@ -35,13 +35,13 @@ def form():
 
 @app.route('/register', methods=['POST'])
 def register():
-    titel = request.form['title']
+    title = request.form['title']
     price = request.form['price']
     arrival_day = request.form['arrival_day']
 
     con = sqlite3.connect(DATABASE)
     con.execute('INSERT INTO books VALUES(?,?,?)',
-    [titel, price, arrival_day])
+    [title, price, arrival_day])
 
     con.commit()
     con.close()
