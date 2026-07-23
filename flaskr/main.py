@@ -14,6 +14,17 @@ def index():
     db_books = con.execute('SELECT * FROM books').fetchall()
     con.close()
 
+    '''
+    books = [
+        {'title': '赤本',
+         'price': 1200,
+         'arrival_day': '2020年7月12日'},
+        {'title': '青本',
+         'price': 1300,
+         'arrival_day': '2021年7月15日'},
+    ]
+    '''
+
     books = []
     for row in db_books:
         books.append({
