@@ -1,0 +1,12 @@
+h1 a {
+    color: gray;
+    text-decoration: none;
+}
+
+.highlight {
+    color: rgb(194, 194, 0);
+}
+
+#link-title {
+    color: aquamarine;
+}

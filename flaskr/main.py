@@ -16,7 +16,11 @@ def index():
 
     books = []
     for row in db_books:
-        books.append({'title': row[0], 'price': row[1], 'price': row[2]})
+        books.append({
+    'title': row[0],
+    'price': row[1],
+    'arrival_day': row[2]
+    })
     # flaskr/templates/index.html を読み込み、その内容をブラウザへ返す
     return render_template(
         'index.html',
