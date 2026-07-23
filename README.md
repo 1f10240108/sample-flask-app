@@ -323,8 +323,6 @@ arrival_day = request.form['arrival_day']
 
 フォームに入力された値を受け取ります。`request.form` のキーは、`form.html` にある各 `input` タグの `name` と一致させる必要があります。
 
-現在のコードにある変数名 `titel` は、`title` のスペルミスです。同じ `titel` という変数名を登録処理でも使っているため動作はしますが、読みやすくするため、次の2か所をまとめて `title` に直すことをおすすめします。
-
 ```python
 title = request.form['title']
 ```
@@ -499,60 +497,6 @@ h1 a {
 | DBの1列目 `title` | `row[0]` |
 | DBの2列目 `price` | `row[1]` |
 | DBの3列目 `arrival_day` | `row[2]` |
-
-名前や順番がずれると、別の値が表示されたり、エラーになったりします。
-
-## よくあるエラーと確認する場所
-
-### `AttributeError: 'str' object has no attribute ...`
-
-値を区切るカンマ `,` を、属性を表すドット `.` と間違えていないか確認します。
-
-```python
-# 誤り
-[title, price.arrival_day]
-
-# 正しい
-[title, price, arrival_day]
-```
-
-### `TemplateSyntaxError` で `=` が表示される
-
-テンプレート内の `url_for()` が抜けていないか確認します。
-
-```html
-<!-- 誤り -->
-{{ 'static', filename='style.css' }}
-
-<!-- 正しい -->
-{{ url_for('static', filename='style.css') }}
-```
-
-### 金額や入荷日が正しく表示されない
-
-辞書のキーが重複していないか確認します。
-
-```python
-# 誤り：priceが2回ある
-{'title': row[0], 'price': row[1], 'price': row[2]}
-
-# 正しい
-{
-    'title': row[0],
-    'price': row[1],
-    'arrival_day': row[2]
-}
-```
-
-### CSSを変更しても見た目が変わらない
-
-次の点を確認します。
-
-1. HTMLで `style.css` を正しく読み込んでいるか
-2. 変更したい要素に合ったセレクターを使っているか
-3. ブラウザに古いCSSが残っていないか
-
-古いCSSが残っている場合は、ブラウザで強制再読み込みを行います。多くの環境では `Ctrl + Shift + R` で実行できます。
 
 ## 学習を進めるための改造例
 
